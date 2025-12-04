@@ -58,7 +58,14 @@ const HomePage = () => {
   return (
     <>
       <HStack w={"full"} h={"100vh"} overflow={"hidden"} align={"flex-start"}>
-        <Stack p="8" gap={8} w={"full"} h={"100vh"} overflowY={"auto"} scrollbar={'hidden'}>
+        <Stack
+          p="8"
+          gap={8}
+          w={"full"}
+          h={"100vh"}
+          overflowY={"auto"}
+          scrollbar={"hidden"}
+        >
           <Button
             w="fit-content"
             alignSelf="flex-end"

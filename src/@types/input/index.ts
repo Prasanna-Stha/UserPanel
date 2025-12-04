@@ -6,5 +6,7 @@ export type InputFieldProps<T extends FieldValues> = {
   label: string;
   type?: string;
   errors?: FieldError;
+  required?: boolean;
+  toUpperCaseFirstLetter?: boolean;
   control: Control<T>;
 };

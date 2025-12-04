@@ -1,5 +1,6 @@
 import type { InputFieldProps } from "@/@types/input";
-import { Stack, Input, Text } from "@chakra-ui/react";
+import { capitalizeFirstLetter } from "@/utils/capitalize";
+import { Stack, Input, Text, HStack } from "@chakra-ui/react";
 import { Controller, type FieldValues } from "react-hook-form";
 
 const TextInput = <T extends FieldValues>({
@@ -9,12 +10,21 @@ const TextInput = <T extends FieldValues>({
   type,
   name,
   errors,
+  required,
+  toUpperCaseFirstLetter,
 }: InputFieldProps<T>) => {
   return (
     <Stack gap={3}>
-      <Text fontWeight={"medium"} color={"gray.800"}>
-        {label}
-      </Text>
+      <HStack gap={"1"}>
+        <Text fontWeight={"medium"} color={"gray.800"}>
+          {label}
+        </Text>
+        {required && (
+          <Text fontWeight={"bolder"} color={"red"}>
+            *
+          </Text>
+        )}
+      </HStack>
       <Controller
         control={control}
         name={name}
@@ -24,7 +34,7 @@ const TextInput = <T extends FieldValues>({
             type={type}
             border={errors && "1px solid red"}
             outline={"none"}
-            value={value}
+            value={toUpperCaseFirstLetter ? capitalizeFirstLetter(value) : value}
             onChange={onChange}
           />
         )}

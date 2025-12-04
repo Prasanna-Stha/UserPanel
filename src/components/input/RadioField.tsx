@@ -18,10 +18,20 @@ const RadioField = <T extends Record<string, any>>({
   name,
   control,
   errors,
+  required,
 }: RadioFieldPropsType<T>) => {
   return (
     <Stack gap={3}>
-      <Text>{label}</Text>
+      <HStack>
+        <Text fontWeight={"medium"} color={"gray.800"}>
+          {label}
+        </Text>
+        {required && (
+          <Text fontWeight={"bolder"} color={"red"}>
+            *
+          </Text>
+        )}
+      </HStack>
       <Controller
         control={control}
         name={name}
@@ -33,8 +43,8 @@ const RadioField = <T extends Record<string, any>>({
           >
             <HStack gap={7}>
               {options.map((option) => (
-                <RadioGroupItem 
-                  key={option.value} 
+                <RadioGroupItem
+                  key={option.value}
                   value={option.value.toString()}
                 >
                   <RadioGroupItemHiddenInput />

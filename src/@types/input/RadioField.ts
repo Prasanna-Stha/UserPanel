@@ -9,5 +9,6 @@ export type RadioFieldPropsType<T extends Record<string, any>> = {
   variant?: "solid" | "outline" | "subtle";
   name: FieldPath<T>;
   errors?: FieldError;
+  required?: boolean;
   control: Control<T>
 };

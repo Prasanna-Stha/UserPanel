@@ -16,6 +16,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
 import { FiEdit, FiEye, FiTrash2 } from "react-icons/fi";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import base64 from "base-64";
 
 const UserList = () => {
   const { data = [] } = useGetUserList();
@@ -77,7 +78,7 @@ const UserList = () => {
             onClick={() =>
               row.original.id &&
               row.original.userName &&
-              navigate(`/user/${row.original.id}/${row.original.userName}`)
+              navigate(`/user/${base64.encode(row.original.id)}/${base64.encode(row.original.userName)}`)
             }
           />
           <Icon

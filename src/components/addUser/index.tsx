@@ -56,6 +56,8 @@ const AddUser = ({
             label="Enter user name:"
             control={control}
             errors={errors.userName}
+            toUpperCaseFirstLetter
+            required
           />
           <TextInput
             placeholder="Enter age"
@@ -64,6 +66,7 @@ const AddUser = ({
             control={control}
             type="number"
             errors={errors.age}
+            required
           />
           <RadioField
             label="Enter gender"
@@ -76,6 +79,7 @@ const AddUser = ({
             name="gender"
             control={control}
             errors={errors.gender}
+            required
           />
           <TextInput
             placeholder="Enter email"
@@ -84,6 +88,7 @@ const AddUser = ({
             control={control}
             type="email"
             errors={errors.email}
+            required
           />
           <TextInput
             placeholder="Enter contact"
@@ -92,6 +97,7 @@ const AddUser = ({
             control={control}
             type="string"
             errors={errors.contact}
+            required
           />
           <HStack justifyContent={"flex-end"}>
             <Button
